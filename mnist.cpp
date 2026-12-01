@@ -14,30 +14,13 @@ uint32_t readU32(ifstream &file)
     return (((uint32_t)buf[0] << 24 | (uint32_t)buf[1] << 16 | (uint32_t)buf[2] << 8 | (uint32_t)buf[3]));
 }
 
-int main()
+// function to print 28x28 pixel image
+void printImg(const vector<unsigned char> &img, uint32_t rows, uint32_t cols)
 {
-    // open data file
-    std::ifstream file("data/train-images.idx3-ubyte", std::ios::binary);
-
-    // verify file open or fail
-    if (!file)
+    for (uint32_t r = 0; r < rows; r++)
     {
-        std::cout << "File error";
-        return 1;
-    }
-    std::cout << "File opened!" << endl;
-
-    uint32_t magic = readU32(file);
-    uint32_t images = readU32(file);
-    uint32_t rows = readU32(file);
-    uint32_t cols = readU32(file);
-
-    vector<unsigned char> img(rows * cols);
-    file.read(reinterpret_cast<char *>(img.data()), rows * cols);
-
-    for (int r = 0; r < 28; r++)
-    {
-        for (int c = 0; c < 28; c++)
+        for (uint32_t c = 0; c < cols; c++)
+        {
             if ((img[r * cols + c]) > 128)
             {
                 std::cout << "#";
@@ -46,8 +29,55 @@ int main()
             {
                 std::cout << ".";
             }
+        }
         std::cout << endl;
     }
+}
+
+int main()
+{
+    // open data file
+    std::ifstream file("data/train-images.idx3-ubyte", std::ios::binary);
+    // label file
+    std::ifstream labelFile("data/train-labels.idx1-ubyte", std::ios::binary);
+
+    // check file 1 open
+    if (!file)
+    {
+        std::cout << "Could not open image file" << endl;
+        return 1;
+    }
+
+    // check file 2 open
+    if (!labelFile)
+    {
+        std::cout << "Could not open label file" << endl;
+        return 1;
+    }
+
+    // pull first 16 bytes for file 1 info
+    uint32_t magic = readU32(file);
+    uint32_t images = readU32(file);
+    uint32_t rows = readU32(file);
+    uint32_t cols = readU32(file);
+
+    // pull first 8 bytes for file 2 info
+    uint32_t magic2 = readU32(labelFile);
+    uint32_t images2 = readU32(labelFile);
+
+    // 9th byte of label file onward are single byte solutions
+    uint8_t label;
+    labelFile.read(reinterpret_cast<char *>(&label), 1);
+
+    // read the next rows*columns bytes to represnt each pixels data of img
+    vector<unsigned char> img(rows * cols);
+    file.read(reinterpret_cast<char *>(img.data()), rows * cols);
+
+    // print img
+    printImg(img, rows, cols);
+
+    // solution to printed img
+    std::cout << (int)label << endl;
 
     return 0;
 }
