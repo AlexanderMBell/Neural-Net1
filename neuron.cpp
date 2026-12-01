@@ -9,23 +9,26 @@ double sigmoid(double a)
     return 1 / (1 + (exp(-a)));
 }
 
+// Function for layer of neurons
 vector<double> layer(const vector<double> &a, const vector<vector<double>> &w, const vector<double> &b)
 {
     vector<double> result;
 
+    // loop to go through all neurons of a layer
     for (int j = 0; j < size(w); j++)
     {
         double sumi = 0;
-        // For loop to perform summation for neuron
+        // For loop to perform summation for singular neuron
         for (int i = 0; i < size(a); i = i + 1)
         {
             sumi = sumi + (a[i] * w[j][i]);
         }
-        // account for bais
+        // account for bais per neuron
         sumi = sumi + b[j];
-        // perform sigmoid function
+        // perform sigmoid function per neuron and append to result
         result.push_back(sigmoid(sumi));
     }
+    // return activaion of layers neurons
     return result;
 }
 
