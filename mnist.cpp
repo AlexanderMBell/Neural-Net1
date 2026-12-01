@@ -1,6 +1,7 @@
 #include <fstream>
 #include <iostream>
 #include <cstdint>
+#include <vector>
 using namespace std;
 
 // function to read header from data file
@@ -26,10 +27,27 @@ int main()
     }
     std::cout << "File opened!" << endl;
 
-    std::cout << readU32(file) << endl;
-    std::cout << readU32(file) << endl;
-    std::cout << readU32(file) << endl;
-    std::cout << readU32(file) << endl;
+    uint32_t magic = readU32(file);
+    uint32_t images = readU32(file);
+    uint32_t rows = readU32(file);
+    uint32_t cols = readU32(file);
+
+    vector<unsigned char> img(rows * cols);
+    file.read(reinterpret_cast<char *>(img.data()), rows * cols);
+
+    for (int r = 0; r < 28; r++)
+    {
+        for (int c = 0; c < 28; c++)
+            if ((img[r * cols + c]) > 128)
+            {
+                std::cout << "#";
+            }
+            else
+            {
+                std::cout << ".";
+            }
+        std::cout << endl;
+    }
 
     return 0;
 }
