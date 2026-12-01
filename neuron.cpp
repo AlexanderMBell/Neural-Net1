@@ -9,34 +9,46 @@ double sigmoid(double a)
     return 1 / (1 + (exp(-a)));
 }
 
+vector<double> layer(const vector<double> &a, const vector<vector<double>> &w, const vector<double> &b)
+{
+    vector<double> result;
+
+    for (int j = 0; j < size(w); j++)
+    {
+        double sumi = 0;
+        // For loop to perform summation for neuron
+        for (int i = 0; i < size(a); i = i + 1)
+        {
+            sumi = sumi + (a[i] * w[j][i]);
+        }
+        // account for bais
+        sumi = sumi + b[j];
+        // perform sigmoid function
+        result.push_back(sigmoid(sumi));
+    }
+    return result;
+}
+
 int main()
 {
+    // output
+    vector<double> res;
 
+    // inputs
     vector<double> act_start = {0.2, 0.6, 0.8};
     vector<vector<double>> w_start =
         {
             {2, -2, 3},
             {1, 3, -2}};
-    vector<double> neur_sum = {0, 0};
     vector<double> bais = {5, 3};
 
-    int neurons = 2;
-    double sig_res = 0;
+    res = layer(act_start, w_start, bais);
 
-    for (int j = 0; j < neurons; j++)
+    for (int i = 0; i < size(res); i++)
     {
-        double sumi = 0;
-        // For loop to perform summation for neuron
-        for (int i = 0; i < size(act_start); i = i + 1)
-        {
-            sumi = act_start[i] * w_start[j][i];
-            neur_sum[j] = neur_sum[j] + sumi;
-        }
-        // account for bais
-        neur_sum[j] = neur_sum[j] + bais[j];
-        // perform sigmoid function
-        std::cout << sigmoid(neur_sum[j]) << endl;
+        std::cout << res[i] << endl;
     }
+
     return 0;
 }
 
