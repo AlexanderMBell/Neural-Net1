@@ -4,7 +4,7 @@
 #include <vector>
 using namespace std;
 
-// function to read header from data file
+// function to read 32 bits
 uint32_t readU32(ifstream &file)
 {
     // read first 4 bytes (header)
@@ -14,14 +14,15 @@ uint32_t readU32(ifstream &file)
     return (((uint32_t)buf[0] << 24 | (uint32_t)buf[1] << 16 | (uint32_t)buf[2] << 8 | (uint32_t)buf[3]));
 }
 
-// function to print 28x28 pixel image
-void printImg(const vector<unsigned char> &img, uint32_t rows, uint32_t cols)
+// function to print image k (28x28 pixels)
+void printImg(const vector<unsigned char> &img, uint32_t rows, uint32_t cols, uint32_t k)
 {
+    uint32_t start = k * rows * cols;
     for (uint32_t r = 0; r < rows; r++)
     {
         for (uint32_t c = 0; c < cols; c++)
         {
-            if ((img[r * cols + c]) > 128)
+            if ((img[r * cols + c + start]) > 128)
             {
                 std::cout << "#";
             }
@@ -66,18 +67,19 @@ int main()
     uint32_t images2 = readU32(labelFile);
 
     // 9th byte of label file onward are single byte solutions
-    uint8_t label;
-    labelFile.read(reinterpret_cast<char *>(&label), 1);
+    uint32_t k = 59999;
+    vector<unsigned char> label(images2);
+    labelFile.read(reinterpret_cast<char *>(label.data()), label.size());
 
     // read the next rows*columns bytes to represnt each pixels data of img
-    vector<unsigned char> img(rows * cols);
-    file.read(reinterpret_cast<char *>(img.data()), rows * cols);
+    vector<unsigned char> img(rows * cols * images);
+    file.read(reinterpret_cast<char *>(img.data()), img.size());
 
     // print img
-    printImg(img, rows, cols);
+    printImg(img, rows, cols, k);
 
     // solution to printed img
-    std::cout << (int)label << endl;
+    std::cout << (int)label[k] << endl;
 
     return 0;
 }
