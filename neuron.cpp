@@ -9,6 +9,23 @@ double sigmoid(double a)
     return 1 / (1 + (exp(-a)));
 }
 
+vector<double> softmax(vector<double> a)
+{
+    double sum = 0;
+    vector<double> probs(size(a));
+    // sum of exp(activations) for softmax calculation
+    for (size_t i = 0; i < size(a); i++)
+    {
+        sum = sum + exp(a[i]);
+    }
+    // calculate probabilities (meaningless until training)
+    for (size_t j = 0; j < size(a); j++)
+    {
+        probs[j] = exp(a[j]) / sum;
+    }
+    return probs;
+}
+
 // Function for layer of neurons
 vector<double> layer(const vector<double> &a, const vector<vector<double>> &w, const vector<double> &b)
 {
