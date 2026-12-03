@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <vector>
 #include <random>
+#include "neuron.h"
 using namespace std;
 
 // function to read 32 bits
@@ -95,10 +96,13 @@ int main()
         }
     }
 
-    std::cout << w[0][0];
-    std::cout << w[9][783];
+    // baises
+    vector<double> b(10);
 
     return 0;
 }
 
 // g++ -std=c++17 -Wall -O2 mnist.cpp -o mnist; if ($?) { .\mnist }
+
+// Both Files
+// g++ -std=c++17 -Wall -O2 mnist.cpp neuron.cpp -o mnist; if ($?) { .\mnist }

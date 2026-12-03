@@ -49,6 +49,7 @@ vector<double> layer(const vector<double> &a, const vector<vector<double>> &w, c
     return result;
 }
 
+/*
 int main()
 {
     // output
@@ -71,5 +72,6 @@ int main()
 
     return 0;
 }
+*/
 
 // g++ -std=c++17 -Wall -O2 neuron.cpp -o neuron; if ($?) { .\neuron }
