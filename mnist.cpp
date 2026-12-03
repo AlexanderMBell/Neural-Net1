@@ -2,6 +2,7 @@
 #include <iostream>
 #include <cstdint>
 #include <vector>
+#include <random>
 using namespace std;
 
 // function to read 32 bits
@@ -80,6 +81,22 @@ int main()
 
     // solution to printed img
     std::cout << (int)label[k] << endl;
+
+    // Generate random weights for training, cant be sym.
+    std::mt19937 gen(42);
+    std::uniform_real_distribution<double> dist(-0.01, 0.01);
+    // Generate random weights for initializastion:
+    vector<vector<double>> w(10, vector<double>(rows * cols));
+    for (int r = 0; r < 10; r++)
+    {
+        for (int c = 0; c < w[r].size(); c++)
+        {
+            w[r][c] = dist(gen);
+        }
+    }
+
+    std::cout << w[0][0];
+    std::cout << w[9][783];
 
     return 0;
 }
