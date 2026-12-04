@@ -48,3 +48,15 @@ vector<unsigned char> loadLabels(const string &file)
     labelFile.read(reinterpret_cast<char *>(sols.data()), sols.size());
     return sols;
 }
+
+vector<unsigned char> loadImages(const string &file, uint32_t &rows, uint32_t &cols)
+{
+    std::ifstream imageFile(file, std::ios::binary);
+    uint32_t magic = readU32(imageFile);
+    uint32_t count = readU32(imageFile);
+    rows = readU32(imageFile);
+    cols = readU32(imageFile);
+    vector<unsigned char> imgs(rows * cols * count);
+    imageFile.read(reinterpret_cast<char *>(imgs.data()), imgs.size());
+    return imgs;
+}

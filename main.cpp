@@ -9,33 +9,17 @@ using namespace std;
 
 int main()
 {
-    // open files
-    std::ifstream file("data/train-images.idx3-ubyte", std::ios::binary);
+    uint32_t rows;
+    uint32_t cols;
 
-    // open checks
-    if (!file)
-    {
-        std::cout << "Could not open image file" << endl;
-        return 1;
-    }
-
-    // pull information from both files
-    uint32_t magic = readU32(file);
-    uint32_t images = readU32(file);
-    uint32_t rows = readU32(file);
-    uint32_t cols = readU32(file);
-
-    // Vector of all solutions
-    uint32_t k = 59999;
-    vector<unsigned char> label = loadLabels("data/train-labels.idx1-ubyte");
-
-    // Vector of all images
-    vector<unsigned char> img(rows * cols * images);
-    file.read(reinterpret_cast<char *>(img.data()), img.size());
+    // load labels and images
+    vector<unsigned char> labels = loadLabels("data/train-labels.idx1-ubyte");
+    vector<unsigned char> images = loadImages("data/train-images.idx3-ubyte", rows, cols);
 
     // print img + solution
-    printImg(img, rows, cols, k);
-    std::cout << (int)label[k] << endl;
+    uint32_t k = 59999;
+    printImg(images, rows, cols, k);
+    std::cout << (int)labels[k] << endl;
 
     // Randomized weight initialization
     std::mt19937 gen(42);
@@ -56,7 +40,7 @@ int main()
     vector<double> img0(rows * cols);
     for (uint32_t i = 0; i < size(img0); i++)
     {
-        img0[i] = img[i] / 255.0;
+        img0[i] = images[i] / 255.0;
     }
 
     //
@@ -67,7 +51,4 @@ int main()
     return 0;
 }
 
-// g++ -std=c++17 -Wall -O2 mnist.cpp -o mnist; if ($?) { .\mnist }
-
-// Both Files
-// g++ -std=c++17 -Wall -O2 mnist.cpp neuron.cpp -o mnist; if ($?) { .\mnist }
+// g++ -std=c++17 -Wall -O2 main.cpp mnist.cpp neuron.cpp -o nn; if ($?) { .\nn }
