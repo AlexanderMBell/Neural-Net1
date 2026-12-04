@@ -11,17 +11,11 @@ int main()
 {
     // open files
     std::ifstream file("data/train-images.idx3-ubyte", std::ios::binary);
-    std::ifstream labelFile("data/train-labels.idx1-ubyte", std::ios::binary);
 
     // open checks
     if (!file)
     {
         std::cout << "Could not open image file" << endl;
-        return 1;
-    }
-    if (!labelFile)
-    {
-        std::cout << "Could not open label file" << endl;
         return 1;
     }
 
@@ -30,13 +24,10 @@ int main()
     uint32_t images = readU32(file);
     uint32_t rows = readU32(file);
     uint32_t cols = readU32(file);
-    uint32_t magic2 = readU32(labelFile);
-    uint32_t images2 = readU32(labelFile);
 
     // Vector of all solutions
     uint32_t k = 59999;
-    vector<unsigned char> label(images2);
-    labelFile.read(reinterpret_cast<char *>(label.data()), label.size());
+    vector<unsigned char> label = loadLabels("data/train-labels.idx1-ubyte");
 
     // Vector of all images
     vector<unsigned char> img(rows * cols * images);

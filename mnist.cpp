@@ -37,3 +37,14 @@ void printImg(const vector<unsigned char> &img, uint32_t rows, uint32_t cols, ui
         std::cout << endl;
     }
 }
+
+// Function 3: generate solution vector
+vector<unsigned char> loadLabels(const string &file)
+{
+    std::ifstream labelFile(file, std::ios::binary);
+    uint32_t magic = readU32(labelFile);
+    uint32_t count = readU32(labelFile);
+    vector<unsigned char> sols(count);
+    labelFile.read(reinterpret_cast<char *>(sols.data()), sols.size());
+    return sols;
+}
