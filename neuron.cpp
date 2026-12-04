@@ -3,12 +3,13 @@
 #include <cmath>
 using namespace std;
 
-// function for sigmoid
+// Function 1: sigmoid (map into 0-1 range)
 double sigmoid(double a)
 {
     return 1 / (1 + (exp(-a)));
 }
 
+// Function 2: softmax (turn into probabilities)
 vector<double> softmax(vector<double> a)
 {
     double sum = 0;
@@ -26,7 +27,7 @@ vector<double> softmax(vector<double> a)
     return probs;
 }
 
-// Function for layer of neurons
+// Function 3: activations*weights for layer of neurons
 vector<double> layer(const vector<double> &a, const vector<vector<double>> &w, const vector<double> &b)
 {
     vector<double> result;

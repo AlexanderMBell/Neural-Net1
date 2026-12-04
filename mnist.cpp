@@ -38,7 +38,7 @@ void printImg(const vector<unsigned char> &img, uint32_t rows, uint32_t cols, ui
     }
 }
 
-// Function 3: generate solution vector
+// Function 3: generate labels vector
 vector<unsigned char> loadLabels(const string &file)
 {
     std::ifstream labelFile(file, std::ios::binary);
@@ -49,6 +49,7 @@ vector<unsigned char> loadLabels(const string &file)
     return sols;
 }
 
+// Function 4: generate images vector
 vector<unsigned char> loadImages(const string &file, uint32_t &rows, uint32_t &cols)
 {
     std::ifstream imageFile(file, std::ios::binary);
