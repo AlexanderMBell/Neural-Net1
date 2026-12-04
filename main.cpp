@@ -21,20 +21,30 @@ int main()
     printImg(images, rows, cols, k);
     std::cout << (int)labels[k] << endl;
 
-    // Randomized weight initialization
+    // Randomized weight initialization + baises
+    vector<double> b1(64);
+    vector<double> b2(10);
     std::mt19937 gen(42);
     std::uniform_real_distribution<double> dist(-0.01, 0.01);
-    // Generate random weights for initializastion:
-    vector<vector<double>> w(10, vector<double>(rows * cols));
-    for (int r = 0; r < 10; r++)
+    vector<vector<double>> w1(64, vector<double>(rows * cols));
+    vector<vector<double>> w2(10, vector<double>(64));
+    for (int r = 0; r < 64; r++)
     {
-        for (int c = 0; c < w[r].size(); c++)
+        for (int c = 0; c < w1[r].size(); c++)
         {
-            w[r][c] = dist(gen);
+            w1[r][c] = dist(gen);
         }
     }
-    // baises
-    vector<double> b(10);
+    for (int r = 0; r < 10; r++)
+    {
+        for (int c = 0; c < w2[r].size(); c++)
+        {
+            w2[r][c] = dist(gen);
+        }
+    }
+
+    std::cout << w1[63][783] << endl;
+    std::cout << w2[9][63] << endl;
 
     // vector that holds image 0 of img
     vector<double> img0(rows * cols);
@@ -44,7 +54,7 @@ int main()
     }
 
     //
-    vector<double> scores = layer(img0, w, b);
+    vector<double> scores = layer(img0, w1, b1);
 
     std::cout << scores[0];
 
