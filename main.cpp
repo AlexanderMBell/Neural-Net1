@@ -16,11 +16,6 @@ int main()
     vector<unsigned char> labels = loadLabels("data/train-labels.idx1-ubyte");
     vector<unsigned char> images = loadImages("data/train-images.idx3-ubyte", rows, cols);
 
-    // print img + solution
-    uint32_t k = 59999;
-    printImg(images, rows, cols, k);
-    std::cout << (int)labels[k] << endl;
-
     // Randomized weight initialization + baises
     vector<double> b1(64);
     vector<double> b2(10);
@@ -43,20 +38,42 @@ int main()
         }
     }
 
-    std::cout << w1[63][783] << endl;
-    std::cout << w2[9][63] << endl;
-
-    // vector that holds image 0 of img
+    // Hidden Layer
     vector<double> img0(rows * cols);
     for (uint32_t i = 0; i < size(img0); i++)
     {
         img0[i] = images[i] / 255.0;
     }
+    vector<double> hiddenI = layer(img0, w1, b1);
+    vector<double> hiddenF(size(hiddenI));
+    for (int i = 0; i < size(hiddenI); i++)
+    {
+        hiddenF[i] = sigmoid(hiddenI[i]);
+    }
 
-    //
-    vector<double> scores = layer(img0, w1, b1);
+    // Last Layer
+    vector<double> last = layer(hiddenF, w2, b2);
+    vector<double> probs = softmax(last);
 
-    std::cout << scores[0];
+    // argmax
+    int maxIdx = 0;
+    double maxP = probs[0];
+    for (int i = 0; i < size(probs); i++)
+    {
+        if (maxP < probs[i])
+        {
+            maxIdx = i;
+            maxP = probs[i];
+        }
+    }
+
+    // print img + solution
+    uint32_t k = 59999;
+    printImg(images, rows, cols, k);
+    std::cout << (int)labels[k] << endl;
+
+    // print selection:
+    std::cout << maxIdx << endl;
 
     return 0;
 }
