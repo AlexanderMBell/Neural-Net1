@@ -1,0 +1,9 @@
+#pragma once
+#include <fstream>
+#include <vector>
+#include <iostream>
+#include <cstdint>
+using namespace std;
+
+uint32_t readU32(ifstream &file);
+void printImg(const vector<unsigned char> &img, uint32_t rows, uint32_t cols, uint32_t k);

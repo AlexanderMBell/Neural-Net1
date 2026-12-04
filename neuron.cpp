@@ -43,7 +43,7 @@ vector<double> layer(const vector<double> &a, const vector<vector<double>> &w, c
         // account for bais per neuron
         sumi = sumi + b[j];
         // perform sigmoid function per neuron and append to result
-        result.push_back(sigmoid(sumi));
+        result.push_back(sumi);
     }
     // return activaion of layers neurons
     return result;
