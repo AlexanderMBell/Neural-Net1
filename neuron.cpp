@@ -50,6 +50,27 @@ vector<double> layer(const vector<double> &a, const vector<vector<double>> &w, c
     return result;
 }
 
+vector<double> forward(vector<double> imgk, vector<vector<double>> w1, vector<double> b1, vector<vector<double>> w2, vector<double> b2, vector<double> &hiddenF)
+{
+    // --Weighted sum + bais (Hidden Layer)
+    vector<double> hiddenI = layer(imgk, w1, b1);
+
+    // --Activation
+    hiddenF.resize(size(hiddenI));
+    for (int i = 0; i < size(hiddenI); i++)
+    {
+        hiddenF[i] = sigmoid(hiddenI[i]);
+    }
+
+    // --Repeat per layer
+    vector<double> last = layer(hiddenF, w2, b2);
+
+    // --Softmax into probabilities
+    vector<double> probs = softmax(last);
+
+    return probs;
+}
+
 /*
 int main()
 {

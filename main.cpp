@@ -54,21 +54,8 @@ int main()
             imgk[i] = images[i + (rows * cols * k)] / 255.0;
         }
 
-        // --Weighted sum + bais (Hidden Layer)
-        vector<double> hiddenI = layer(imgk, w1, b1);
-
-        // --Activation
-        vector<double> hiddenF(size(hiddenI));
-        for (int i = 0; i < size(hiddenI); i++)
-        {
-            hiddenF[i] = sigmoid(hiddenI[i]);
-        }
-
-        // --Repeat per layer (Output Logits)
-        vector<double> last = layer(hiddenF, w2, b2);
-
-        // --Softmax
-        vector<double> probs = softmax(last);
+        vector<double> hiddenF;
+        vector<double> probs = forward(imgk, w1, b1, w2, b2, hiddenF);
 
         // --Prediction (argmax)
         int maxIdx = 0;
@@ -115,12 +102,12 @@ int main()
         vector<double> gradB2 = outError;
 
         // --Hidden Error
-        vector<double> hidError(size(hiddenI));
+        vector<double> hidError(size(hiddenF));
         double sum;
-        for (int r = 0; r < size(hiddenI); r++)
+        for (int r = 0; r < size(hiddenF); r++)
         {
             sum = 0;
-            for (int c = 0; c < size(last); c++)
+            for (int c = 0; c < size(probs); c++)
             {
                 sum = sum + (w2[c][r] * outError[c]);
             }
