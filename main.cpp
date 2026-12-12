@@ -57,18 +57,6 @@ int main()
         vector<double> hiddenF;
         vector<double> probs = forward(imgk, w1, b1, w2, b2, hiddenF);
 
-        // --Prediction (argmax)
-        int maxIdx = 0;
-        double maxP = probs[0];
-        for (int i = 0; i < size(probs); i++)
-        {
-            if (maxP < probs[i])
-            {
-                maxIdx = i;
-                maxP = probs[i];
-            }
-        }
-
         // ----- Back Propagation (Learning) -----
 
         // --Loss (Cross-Entropy)
@@ -170,9 +158,46 @@ int main()
             avgLoss = totalLoss / count;
             totalLoss = 0;
             count = 0;
-            std::cout << avgLoss << endl;
         }
     }
+
+    // ----* TEST LOOP *----
+    vector<unsigned char> tst_labels = loadLabels("data/t10k-labels.idx1-ubyte");
+    vector<unsigned char> tst_images = loadImages("data/t10k-images.idx3-ubyte", rows, cols);
+    int correct = 0;
+
+    for (int k = 0; k < 10000; k++)
+    {
+        // Input
+        vector<double> imgk(rows * cols);
+        for (uint32_t i = 0; i < size(imgk); i++)
+        {
+            imgk[i] = tst_images[i + (rows * cols * k)] / 255.0;
+        }
+
+        // Forward Pass
+        vector<double> hiddenF;
+        vector<double> probs = forward(imgk, w1, b1, w2, b2, hiddenF);
+
+        // Prediction (argmax)
+        int maxIdx = 0;
+        double maxP = probs[0];
+        for (int i = 0; i < size(probs); i++)
+        {
+            if (maxP < probs[i])
+            {
+                maxIdx = i;
+                maxP = probs[i];
+            }
+        }
+
+        if (maxIdx == tst_labels[k])
+        {
+            correct++;
+        }
+    }
+
+    std::cout << (correct / 10000.0) << endl;
 
     // print img + solution
     // uint32_t k = 0;
